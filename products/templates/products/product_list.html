@@ -1,0 +1,146 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Store</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            min-height:100vh;
+            padding:40px;
+            color:white;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+        }
+
+        .title{
+            text-align:center;
+            margin-bottom:50px;
+        }
+
+        .title h1{
+            font-size:50px;
+            margin-bottom:10px;
+            color:#38bdf8;
+        }
+
+        .title p{
+            color:#cbd5e1;
+        }
+
+        .product-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+        }
+
+        .card{
+            background:#1e293b;
+            border-radius:20px;
+            padding:25px;
+            text-align:center;
+            transition:.3s;
+            box-shadow:0 10px 20px rgba(0,0,0,.3);
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            width:100%;
+            height:220px;
+            object-fit:contain;
+            margin-bottom:20px;
+        }
+
+        .product-name{
+            font-size:24px;
+            font-weight:bold;
+            margin-bottom:10px;
+        }
+
+        .price{
+            color:#38bdf8;
+            font-size:22px;
+            margin-bottom:20px;
+            font-weight:bold;
+        }
+
+        .btn{
+            padding:12px 20px;
+            width:100%;
+            border:none;
+            border-radius:10px;
+            background:#38bdf8;
+            color:black;
+            font-size:16px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            opacity:.9;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="title">
+        <h1>🎮 Gaming Gear Store</h1>
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+        <div class="card">
+
+            {% if product.name == "Gaming Keyboard" %}
+                <img src="{% static 'images/keyboard.png' %}">
+            {% elif product.name == "Gaming Headset" %}
+                <img src="{% static 'images/headset.png' %}">
+            {% elif product.name == "Mechanical Mouse" %}
+                <img src="{% static 'images/mouse.png' %}">
+            {% elif product.name == "Gaming Monitor" %}
+                <img src="{% static 'images/monitor.png' %}">
+            {% endif %}
+
+            <div class="product-name">
+                {{ product.name }}
+            </div>
+
+            <div class="price">
+                ₱{{ product.price }}
+            </div>
+
+            <button class="btn">
+                Add to Cart
+            </button>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
